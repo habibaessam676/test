@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Your Order</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fffaf5;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .order-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #b8860b;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-top: 5px;
+      font-size: 16px;
+    }
+
+    .perfume-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .perfume-item label {
+      flex: 1;
+    }
+
+    .perfume-item input[type="checkbox"] {
+      width: 20px;
+    }
+
+    .perfume-item input[type="number"] {
+      width: 60px;
+      text-align: center;
+    }
+
+    .total {
+      font-weight: bold;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 18px;
+      color: #b8860b;
+    }
+
+    button {
+      width: 100%;
+      background-color: #b8860b;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #a37405;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="order-container">
+    <h2>Place Your Order</h2>
+    <form action="orders.php" method="POST" id="orderForm">
+
+      <label for="customer_name">Customer Name:</label>
+      <input type="text" id="customer_name" name="customer_name" required>
+
+      <label>Select Perfumes:</label>
+      <div class="perfume-item">
+        <label>Golden Touch (EGP 350)</label>
+        <input type="checkbox" class="perfume" value="Golden Touch" data-price="350">
+        <input type="number" min="1" value="1" class="quantity">
+      </div>
+
+      <div class="perfume-item">
+        <label>Velvet Musk (EGP 420)</label>
+        <input type="checkbox" class="perfume" value="Velvet Musk" data-price="420">
+        <input type="number" min="1" value="1" class="quantity">
+      </div>
+
+      <div class="perfume-item">
+        <label>Royal Oud (EGP 500)</label>
+        <input type="checkbox" class="perfume" value="Royal Oud" data-price="500">
+        <input type="number" min="1" value="1" class="quantity">
+      </div>
+
+      <div class="perfume-item">
+        <label>Bloom Essence (EGP 280)</label>
+        <input type="checkbox" class="perfume" value="Bloom Essence" data-price="280">
+        <input type="number" min="1" value="1" class="quantity">
+      </div>
+
+      <div class="total">
+        Total Price: <span id="totalPrice">0</span> EGP
+      </div>
+
+      <input type="hidden" name="total_price" id="hiddenTotal">
+      <input type="hidden" name="perfume_list" id="perfumeList">
+
+      <button type="submit">Confirm Order</button>
+    </form>
+  </div>
+
+  <script>
+    const perfumes = document.querySelectorAll('.perfume');
+    const quantities = document.querySelectorAll('.quantity');
+    const totalPriceElement = document.getElementById('totalPrice');
+    const hiddenTotal = document.getElementById('hiddenTotal');
+    const perfumeList = document.getElementById('perfumeList');
+
+    perfumes.forEach((perfume, index) => {
+      perfume.addEventListener('change', calculateTotal);
+      quantities[index].addEventListener('input', calculateTotal);
+    });
+
+    function calculateTotal() {
+      let total = 0;
+      let selectedPerfumes = [];
+
+      perfumes.forEach((perfume, index) => {
+        if (perfume.checked) {
+          const quantity = parseInt(quantities[index].value) || 1;
+          const price = parseInt(perfume.dataset.price);
+          total += price * quantity;
+          selectedPerfumes.push(`${perfume.value} (x${quantity})`);
+        }
+      });
+
+      totalPriceElement.textContent = total;
+      hiddenTotal.value = total;
+      perfumeList.value = selectedPerfumes.join(", ");
+    }
+  </script>
+
+</body>
+</html>
